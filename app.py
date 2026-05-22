@@ -28,15 +28,13 @@ def generate_recipe(ingredientes):
     
     # Faz a chamada para o modelo pedindo uma resposta estruturada em JSON
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3-flash-preview",
         contents=conteudo_prompt,
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_INSTRUCTION,
-            response_mime_type="application/json", # Força a saída em formato JSON
-            response_schema=RECEITA_SCHEMA,       # Segue o esquema do config.py
-        )
+            temperature=1.8)
     )
-    return response.text
+    print(response.text)
 
 # app.py (Parte 3)
 
